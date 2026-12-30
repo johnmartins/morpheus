@@ -623,6 +623,15 @@ class MorphMatrix {
         let frID = ds.frID
         let fr = this.frMap[frID]
 
+        if (ds.image) {
+            storageService.removeFileFromTmp(ds.image, (err) => {
+                if (err) {
+                    console.log('Image was not properly deleted from tmp storage')
+                }
+            })
+            ds.image = null
+        }
+
         // Delete reference from functional requirement
         let deleteIndex = -1
         for (let i = 0; i < fr.designSolutions.length; i++) {

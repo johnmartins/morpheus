@@ -356,6 +356,7 @@ module.exports = {
         matrix.clearAllIncompatibleOverlays()
         button.onclick = module.exports.startNewSolution
         document.getElementById('solutions-edit-form').classList.remove('open')
+        document.getElementById('solutions-name-input').onkeyup = null
 
         // Clear solution menu selection
         solutionList.clearHighlight()
